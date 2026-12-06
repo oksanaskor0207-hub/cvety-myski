@@ -739,6 +739,28 @@ body.has-ads .stickybar { bottom: 55px; }
   .hero__text { max-width: 640px; }
 }
 
+/* Шапка: полное меню не влезает на средних экранах - сворачиваем в бургер,
+   кнопка «Заказать букет» остаётся (место есть) */
+@media (max-width: 1000px) {
+  .nav {
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--cream);
+    border-bottom: 1px solid #e7ddd0;
+    padding: 8px 20px 16px;
+    transform: translateY(-130%);
+    transition: transform .25s;
+  }
+  .nav.open { transform: translateY(0); }
+  .nav a { padding: 12px 0; border-bottom: 1px solid #eee3d4; }
+  .burger { display: flex; padding: 8px 6px; }
+  .header__actions { margin-left: auto; gap: 8px; }
+  .nav { margin-left: 0; }
+  .header .phone { display: none; }
+}
+
 @media (max-width: 720px) {
   .nav {
     position: fixed;
